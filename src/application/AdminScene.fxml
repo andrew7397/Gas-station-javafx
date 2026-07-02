@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<Pane prefHeight="589.0" prefWidth="643.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.ControllerAdmin">
+   <children>
+      <MenuBar fx:id="MenuBar" layoutX="1.0" layoutY="1.0" prefHeight="25.0" prefWidth="643.0">
+        <menus>
+          <Menu mnemonicParsing="false" text="File">
+            <items>
+              <MenuItem fx:id="close" mnemonicParsing="false" onAction="#close" text="Close" />
+            </items>
+          </Menu>
+          <Menu mnemonicParsing="false" text="Modifica">
+            <items>
+              <MenuItem fx:id="prezziCarburante" mnemonicParsing="false" onAction="#prezziCarburante" text="Prezzi carburante" />
+                  <MenuItem fx:id="modificaGiacenze" mnemonicParsing="false" onAction="#modificaGiacenze" text="Giacenze" />
+            </items>
+          </Menu>
+          <Menu mnemonicParsing="false" text="Consumi">
+               <items>
+                  <MenuItem fx:id="ConsumiDistributore1" mnemonicParsing="false" onAction="#ConsumiDistributore1" text="Distributore 1" />
+                  <MenuItem fx:id="ConsumiDistributore2" mnemonicParsing="false" onAction="#ConsumiDistributore2" text="Distributore 2" />
+               </items></Menu>
+        </menus>
+      </MenuBar>
+      <Pane fx:id="panePrezziBenzina" layoutX="59.0" layoutY="72.0" prefHeight="282.0" prefWidth="504.0" visible="false">
+         <children>
+            <VBox layoutX="78.0" layoutY="88.0" prefHeight="118.0" prefWidth="326.0">
+               <children>
+                  <HBox prefHeight="4.0" prefWidth="293.0">
+                     <children>
+                        <Label text="Prezzo Benzina">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                           <opaqueInsets>
+                              <Insets right="10.0" />
+                           </opaqueInsets>
+                        </Label>
+                        <TextField fx:id="prezzoBenzinaField" prefHeight="25.0" prefWidth="68.0">
+                           <HBox.margin>
+                              <Insets left="30.0" />
+                           </HBox.margin>
+                        </TextField>
+                        <Button fx:id="aggiornaBenzina" mnemonicParsing="false" onMouseClicked="#aggiornaBenzina" prefHeight="25.0" prefWidth="70.0" text="Aggiorna">
+                           <opaqueInsets>
+                              <Insets />
+                           </opaqueInsets>
+                           <HBox.margin>
+                              <Insets left="30.0" />
+                           </HBox.margin>
+                        </Button>
+                     </children>
+                  </HBox>
+                  <HBox prefHeight="44.0" prefWidth="293.0">
+                     <children>
+                        <Label text="Prezzo Diesel">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                           <opaqueInsets>
+                              <Insets right="10.0" />
+                           </opaqueInsets>
+                           <HBox.margin>
+                              <Insets top="10.0" />
+                           </HBox.margin>
+                        </Label>
+                        <TextField fx:id="prezzoDieselField" prefHeight="25.0" prefWidth="68.0">
+                           <HBox.margin>
+                              <Insets left="41.0" top="10.0" />
+                           </HBox.margin>
+                        </TextField>
+                        <Button fx:id="aggiornaDiesel" mnemonicParsing="false" onMouseClicked="#aggiornaDiesel" prefHeight="25.0" prefWidth="70.0" text="Aggiorna">
+                           <opaqueInsets>
+                              <Insets />
+                           </opaqueInsets>
+                           <HBox.margin>
+                              <Insets left="30.0" top="10.0" />
+                           </HBox.margin>
+                        </Button>
+                     </children>
+                  </HBox>
+                  <HBox prefHeight="29.0" prefWidth="293.0">
+                     <children>
+                        <Label text="Prezzo Gpl">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                           <opaqueInsets>
+                              <Insets right="10.0" />
+                           </opaqueInsets>
+                        </Label>
+                        <TextField fx:id="prezzoGplField" prefHeight="25.0" prefWidth="68.0">
+                           <HBox.margin>
+                              <Insets left="56.0" top="1.0" />
+                           </HBox.margin>
+                        </TextField>
+                        <Button fx:id="aggiornaGpl" mnemonicParsing="false" onMouseClicked="#aggiornaGpl" prefHeight="25.0" prefWidth="71.0" text="Aggiorna">
+                           <opaqueInsets>
+                              <Insets />
+                           </opaqueInsets>
+                           <HBox.margin>
+                              <Insets left="30.0" />
+                           </HBox.margin>
+                        </Button>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            <Label layoutX="90.0" layoutY="7.0" prefHeight="33.0" prefWidth="302.0" text="AGGIORNA PREZZI CARBURANTE" textFill="#eb0d0d">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Label>
+         </children>
+      </Pane>
+      <Pane fx:id="PaneModificaGiacenze" layoutX="32.0" layoutY="51.0" prefHeight="467.0" prefWidth="557.0">
+         <children>
+            <HBox layoutX="34.0" layoutY="26.0" prefHeight="34.0" prefWidth="473.0">
+               <children>
+                  <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="35.0" prefWidth="109.0" text="Benzina">
+                     <font>
+                        <Font name="System Bold" size="13.0" />
+                     </font>
+                  </Label>
+                   <Separator prefHeight="0.0" prefWidth="104.0" visible="false" />
+                  <Label alignment="CENTER" prefHeight="33.0" prefWidth="112.0" text="Diesel">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets left="30.0" />
+                     </HBox.margin>
+                  </Label>
+                  <Separator prefHeight="7.0" prefWidth="83.0" visible="false" />
+                  <Label alignment="CENTER" prefHeight="35.0" prefWidth="117.0" text="Gpl">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets left="30.0" />
+                     </HBox.margin>
+                  </Label>
+               </children>
+            </HBox>
+            <HBox layoutX="42.0" layoutY="50.0" prefHeight="165.0" prefWidth="488.0">
+               <children>
+                  <ImageView fitHeight="163.0" fitWidth="103.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../../../../Downloads/Annotazione_2020-03-31_193742-removebg-preview.png" />
+                     </image>
+                  </ImageView>
+                  <Separator prefHeight="13.0" prefWidth="130.0" visible="false" />
+                  <ImageView fitHeight="162.0" fitWidth="91.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../../../../Downloads/Annotazione_2020-03-31_193742-removebg-preview.png" />
+                     </image>
+                  </ImageView>
+                  <Separator prefHeight="6.0" prefWidth="85.0" visible="false" />
+                  <ImageView fitHeight="150.0" fitWidth="195.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../../../../Downloads/Annotazione_2020-03-31_194407-removebg-preview.png" />
+                     </image>
+                  </ImageView>
+               </children>
+            </HBox>
+            <ProgressBar fx:id="BarBenzina" layoutY="221.0" prefHeight="18.0" prefWidth="160.0" progress="0.0" />
+            <ProgressBar fx:id="BarDiesel" layoutX="186.0" layoutY="221.0" prefHeight="18.0" prefWidth="169.0" progress="0.0" />
+            <ProgressBar fx:id="BarGpl" layoutX="375.0" layoutY="221.0" prefHeight="18.0" prefWidth="169.0" progress="0.0" />
+            <Label fx:id="percentualeBenzina" layoutX="64.0" layoutY="254.0" text="Label">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <Label fx:id="percentualeDiesel" layoutX="238.0" layoutY="254.0" text="Label">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <Label fx:id="percentualeGpl" layoutX="443.0" layoutY="254.0" text="Label">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <Label layoutX="182.0" layoutY="-2.0" prefHeight="33.0" prefWidth="178.0" text="GESTIONE GIACENZE" textFill="#c91010">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Label>
+            <Label fx:id="disponibiliTotatiBenzina" layoutX="66.0" layoutY="285.0" text="Label" />
+            <Label fx:id="disponibiliTotaliDiesel" layoutX="240.0" layoutY="285.0" text="Label" />
+            <Label fx:id="disponibiliTotaliGpl" layoutX="446.0" layoutY="285.0" text="Label" />
+            <Separator layoutX="168.0" layoutY="314.0" prefWidth="200.0" />
+            <Label layoutX="185.0" layoutY="323.0" text="AGGIUNGI CARBURANTE" textFill="#bc1717">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <Label layoutX="98.0" layoutY="362.0" text="Aggiungi benzina">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <Label layoutX="98.0" layoutY="397.0" text="Aggiungi Diesel">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <Label layoutX="98.0" layoutY="433.0" text="Aggiungi Gpl">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <TextField fx:id="labelAggiungiDiesel" layoutX="226.0" layoutY="395.0" prefHeight="25.0" prefWidth="112.0" />
+            <TextField fx:id="labelAggiungiGpl" layoutX="226.0" layoutY="431.0" prefHeight="25.0" prefWidth="112.0" />
+            <Label layoutX="341.0" layoutY="364.0" text="L" />
+            <Label layoutX="341.0" layoutY="399.0" text="L" />
+            <Label layoutX="341.0" layoutY="435.0" text="L" />
+            <Button layoutX="360.0" layoutY="360.0" mnemonicParsing="false" onMouseClicked="#updateBenzina" text="Aggiungi" />
+            <Button layoutX="360.0" layoutY="395.0" mnemonicParsing="false" onMouseClicked="#updateDiesel" text="Aggiungi" />
+            <Button layoutX="360.0" layoutY="431.0" mnemonicParsing="false" onMouseClicked="#updateGpl" text="Aggiungi" />
+            <TextField fx:id="labelAggiungiBenzina" layoutX="226.0" layoutY="360.0" prefHeight="25.0" prefWidth="112.0" />
+         </children>
+      </Pane>
+      <Pane fx:id="PaneConsumi" layoutX="2.0" layoutY="72.0" prefHeight="477.0" prefWidth="643.0" visible="false">
+         <children>
+            <PieChart fx:id="ChartDIstributore1" layoutX="14.0" layoutY="57.0" prefHeight="298.0" prefWidth="326.0" title="Distributore 1 " />
+            <PieChart fx:id="ChartDIstributore2" layoutX="311.0" layoutY="57.0" prefHeight="298.0" prefWidth="326.0" title="Distributore 2" />
+         </children>
+      </Pane>
+      <Pane fx:id="paneGuadagni" layoutX="-1.0" layoutY="26.0" prefHeight="564.0" prefWidth="643.0" visible="false">
+         <children>
+            <TableView fx:id="tableview" layoutX="4.0" prefHeight="543.0" prefWidth="637.0" />
+         </children>
+      </Pane>
+   </children>
+</Pane>

@@ -1,0 +1,10 @@
+bin/
+build/
+target/
+*.class
+.DS_Store
+.settings/
+.classpath
+.project
+build.fxbuild
+doc/
